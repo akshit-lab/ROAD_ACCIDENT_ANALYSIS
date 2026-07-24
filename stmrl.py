@@ -313,7 +313,7 @@ elif page == "⏰ Time Analysis":
 
     
     
-     st.subheader("Accidents by Hour")
+    st.subheader("Accidents by Hour")
     by_hour = df.groupby("hour").size().reset_index(name="count")
     fig = px.bar(by_hour, x="hour", y="count", template=PLOTLY_TEMPLATE,
                  color="count", color_continuous_scale=["#1A1A24", "#FFB703", "#E63946"])
@@ -323,7 +323,7 @@ elif page == "⏰ Time Analysis":
     st.plotly_chart(fig, width='stretch')
 
 
-     st.subheader("Vehicles Involved by Hour")
+    st.subheader("Vehicles Involved by Hour")
     by_hour2 = df.groupby("hour")["Number_of_vehicles_involved"].mean().reset_index()
     fig = px.line(by_hour2, x="hour", y="Number_of_vehicles_involved", template=PLOTLY_TEMPLATE,
                   markers=True, color_discrete_sequence=["#FFB703"])
