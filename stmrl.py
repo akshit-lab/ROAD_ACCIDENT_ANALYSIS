@@ -311,9 +311,8 @@ elif page == "👤 Driver Explorer":
 elif page == "⏰ Time Analysis":
     st.title("Time-Based Analysis")
 
-    col1, col2 = st.columns(2)
     
-    with col1:
+    
      st.subheader("Accidents by Hour")
     by_hour = df.groupby("hour").size().reset_index(name="count")
     fig = px.bar(by_hour, x="hour", y="count", template=PLOTLY_TEMPLATE,
@@ -323,7 +322,7 @@ elif page == "⏰ Time Analysis":
     fig.update_traces(marker_line_width=0)
     st.plotly_chart(fig, width='stretch')
 
-    with col2:
+
      st.subheader("Vehicles Involved by Hour")
     by_hour2 = df.groupby("hour")["Number_of_vehicles_involved"].mean().reset_index()
     fig = px.line(by_hour2, x="hour", y="Number_of_vehicles_involved", template=PLOTLY_TEMPLATE,
