@@ -18,3 +18,6 @@ Matplotlib
 Seaborn
 Plotly
 Jupyter Notebook / Streamlit (if applicable)
+
+## APP_LINK
+https://roadaccident-12316.streamlit.app/
